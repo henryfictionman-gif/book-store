@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Books Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .book-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .book-cover {
+            width: 100%;
+            height: 200px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #6a11cb;
+        }
+        
+        .book-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .book-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .book-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+        
+        .payment-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .payment-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .payment-method {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            border-color: #6a11cb;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.1);
+        }
+        
+        .payment-method img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .book-card {
+                width: 100%;
+            }
+            
+            .payment-method {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Premium Book Collection</h1>
+            <p>Download high-quality books instantly after payment</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="book-container">
+            <div class="book-card">
+                <div class="book-cover">📚</div>
+                <h2 class="book-title">Business Strategy Guide</h2>
+                <p class="book-description">Learn how to build a successful business from scratch with proven strategies.</p>
+                <div class="book-price">$9.99</div>
+                <button class="cta-button" onclick="showPaymentOptions()">Buy Now</button>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-cover">📖</div>
+                <h2 class="book-title">Digital Marketing Mastery</h2>
+                <p class="book-description">Advanced techniques to dominate digital marketing and grow your audience.</p>
+                <div class="book-price">$12.99</div>
+                <button class="cta-button" onclick="showPaymentOptions()">Buy Now</button>
+            </div>
+            
+            <div class="book-card">
+                <div class="book-cover">🔐</div>
+                <h2 class="book-title">Cryptocurrency Basics</h2>
+                <p class="book-description">Everything you need to know about investing in cryptocurrency safely.</p>
+                <div class="book-price">$14.99</div>
+                <button class="cta-button" onclick="showPaymentOptions()">Buy Now</button>
+            </div>
+        </div>
+        
+        <div class="payment-section" id="paymentSection" style="display: none;">
+            <h2>Select Payment Method</h2>
+            <div class="payment-options">
+                <div class="payment-method" onclick="selectPayment('momo')">
+                    <div>📱</div>
+                    <h3>MobileMoney</h3>
+                    <p>Ghana MoMo</p>
+                </div>
+                
+                <div class="payment-method" onclick="selectPayment('payoneer')">
+                    <div>💳</div>
+                    <h3>Payoneer</h3>
+                    <p>Global payments</p>
+                </div>
+                
+                <div class="payment-method" onclick="selectPayment('paypal')">
+                    <div>🌎</div>
+                    <h3>PayPal</h3>
+                    <p>Secure payment</p>
+                </div>
+                
+                <div class="payment-method" onclick="selectPayment('crypto')">
+                    <div>₿</div>
+                    <h3>Crypto</h3>
+                    <p>Bitcoin & more</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Premium Book Collection. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPaymentOptions() {
+            document.getElementById('paymentSection').style.display = 'block';
+            // Scroll to payment section
+            document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function selectPayment(method) {
+            let methodName = '';
+            switch(method) {
+                case 'momo':
+                    methodName = 'MobileMoney (Ghana MoMo)';
+                    break;
+                case 'payoneer':
+                    methodName = 'Payoneer';
+                    break;
+                case 'paypal':
+                    methodName = 'PayPal';
+                    break;
+                case 'crypto':
+                    methodName = 'Cryptocurrency';
+                    break;
+            }
+            
+            alert(`You selected ${methodName}. In a real implementation, you would now be redirected to complete your payment.`);
+            
+            // Here you would typically redirect to a payment gateway
+            // For example:
+            // if (method === 'momo') {
+            //     window.location.href = 'your-momo-payment-link';
+            // }
+        }
+    </script>
+</body>
+</html>
